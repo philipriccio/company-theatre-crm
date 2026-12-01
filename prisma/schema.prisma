@@ -468,6 +468,11 @@ model CrmSecurityCoverage {
 }
 
 model JtTask {
+ calendarCategory String?
+ scheduleStart String?
+ scheduleEnd String?
+ scheduleTime String?
+ scheduleState String @default("PLANNED")
  latestUpdate String @default("")
  id String @id @default(cuid())
  title String
