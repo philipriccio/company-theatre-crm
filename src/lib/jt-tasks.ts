@@ -23,7 +23,7 @@ export function taskInput(value:unknown,create:boolean){
  for(const key of ['scheduleStart','scheduleEnd'] as const){
   if(b[key]!==undefined){const d=b[key];if(d!==null&&(typeof d!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(d)||d<'1900-01-01'||d>'2100-12-31'||!Number.isFinite(Date.parse(d))||new Date(d).toISOString().slice(0,10)!==d))fail('Enter a valid schedule date (1900–2100).');data[key]=d}
  }
- if(b.calendarCategory!==undefined){if(b.calendarCategory!==null&&(typeof b.calendarCategory!=='string'||!['PRODUCTION','COMMUNICATIONS'].includes(b.calendarCategory)))fail('Invalid calendar category.');data.calendarCategory=b.calendarCategory}
+ if(b.calendarCategory!==undefined){if(b.calendarCategory!==null&&(typeof b.calendarCategory!=='string'||!['PRODUCTION','SPECIAL_EVENTS','COMMUNICATIONS'].includes(b.calendarCategory)))fail('Invalid calendar category.');data.calendarCategory=b.calendarCategory}
  if(b.scheduleState!==undefined){if(typeof b.scheduleState!=='string'||!['PLANNED','CONFIRMED'].includes(b.scheduleState))fail('Invalid schedule state.');data.scheduleState=b.scheduleState}
  if(b.scheduleTime!==undefined){if(b.scheduleTime!==null&&(typeof b.scheduleTime!=='string'||!/^([01]\d|2[0-3]):[0-5]\d$/.test(b.scheduleTime)))fail('Enter a valid Toronto time.');data.scheduleTime=b.scheduleTime}
  if(b.sourceLinks!==undefined){if(!Array.isArray(b.sourceLinks)||b.sourceLinks.length>20)fail('Use at most 20 source links.');data.sourceLinks=b.sourceLinks.map(v=>{if(typeof v!=='string'||v.length>2000)fail('Invalid source link.');try{const u=new URL(v);if(!['https:','http:'].includes(u.protocol)||u.username||u.password)fail('Use a public http or https link without credentials.');return u.href}catch{fail('Invalid source link.')}})}
